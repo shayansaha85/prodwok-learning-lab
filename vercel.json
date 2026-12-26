@@ -1,1 +1,23 @@
-{ "trailingSlash": true }
+{
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/(.*).woff2",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/prodwok-sql-lab/js/sql-wasm-inline.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}
