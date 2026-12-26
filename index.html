@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
 header,main,footer{max-width:1160px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
-header{padding-block:16px}header a{display:inline-flex;align-items:center;gap:9px;min-height:44px}header img{display:block;width:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding-block:16px}.beta{padding:3px 10px;border:1px solid var(--rule);border-radius:99px;background:var(--card);color:var(--soft);font-size:13px;font-weight:500;line-height:1.4}header a{display:inline-flex;align-items:center;gap:9px;min-height:44px}header img{display:block;width:auto}
 @media(prefers-color-scheme:dark){header img{filter:invert(1)}}
 h1{margin:0;font-size:clamp(32px,5vw,48px);font-weight:600;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
 .lead{margin:14px 0 0;max-width:56ch;color:var(--soft);font-size:18px}
@@ -28,7 +28,7 @@ footer{padding-block:20px 40px;color:var(--soft);font-size:14px}footer a{color:i
 </style>
 </head>
 <body>
-<header><a href="index.html" aria-label="prodwok learning labs"><img src="prodwok-git-lab/assets/logo-mark.webp" alt="" style="height:24px"><img src="prodwok-git-lab/assets/wordmark-learning.webp" alt="" style="height:18px"></a></header>
+<header><a href="index.html" aria-label="prodwok learning labs"><img src="prodwok-git-lab/assets/logo-mark.webp" alt="" style="height:24px"><img src="prodwok-git-lab/assets/wordmark.webp?v=3" alt="" style="height:18px"></a><span class="beta">Beta</span></header>
 <main>
 <h1>prodwok learning labs</h1>
 <p class="lead">Learn by doing, right in your browser. Every lab is free, with nothing to install and no account.</p>
