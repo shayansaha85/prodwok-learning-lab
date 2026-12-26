@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prodwok learning labs</title>
+<meta name="description" content="Nine free labs for learning Linux, Git, Docker, networking, Python, SQL, regex, spreadsheets and web pages in your browser.">
+<link rel="icon" href="prodwok-git-lab/assets/logo-mark.webp" type="image/webp">
+<style>
+/* Colours match the prodwok website */
+@font-face{font-family:Inter;src:url(prodwok-git-lab/assets/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(hsl(0 0% 98.5%),hsl(220 10% 5.5%));--card:light-dark(#fff,hsl(220 9% 8.5%));--ink:light-dark(hsl(220 12% 9%),hsl(220 10% 95%));--soft:light-dark(hsl(220 8% 35%),hsl(220 8% 68%));--rule:light-dark(hsl(220 9% 89%),hsl(220 8% 17%))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+header,main,footer{max-width:1160px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+header{padding-block:16px}header a{display:inline-flex;align-items:center;gap:9px;min-height:44px}header img{display:block;width:auto}
+@media(prefers-color-scheme:dark){header img{filter:invert(1)}}
+h1{margin:0;font-size:clamp(32px,5vw,48px);font-weight:600;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.lead{margin:14px 0 0;max-width:56ch;color:var(--soft);font-size:18px}
+main{padding-block:clamp(32px,6vw,72px)}
+ul{list-style:none;margin:clamp(32px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
+li a{display:block;height:100%;padding-bottom:18px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s}
+li a:hover{border-color:var(--ink)}li a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+li img{display:block;width:100%;height:auto;border-bottom:1px solid var(--rule)}
+h2{margin:16px 18px 0;font-size:18px;font-weight:600;line-height:1.3}li p{margin:4px 18px 8px;color:var(--soft)}small{margin-inline:18px;font-size:14px;color:var(--soft)}
+footer{padding-block:20px 40px;color:var(--soft);font-size:14px}footer a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+</style>
+</head>
+<body>
+<header><a href="index.html" aria-label="prodwok learning labs"><img src="prodwok-git-lab/assets/logo-mark.webp" alt="" style="height:24px"><img src="prodwok-git-lab/assets/wordmark-learning.webp" alt="" style="height:18px"></a></header>
+<main>
+<h1>prodwok learning labs</h1>
+<p class="lead">Learn by doing, right in your browser. Every lab is free, with nothing to install and no account.</p>
+<ul>
+<li><a href="prodwok-linux-lab/index.html"><img src="assets/linux.webp" alt="" width="800" height="500"><h2>Linux</h2><p>Practise real shell commands in a safe terminal.</p><small>24 lessons</small></a></li>
+<li><a href="prodwok-git-lab/index.html"><img src="assets/git.webp" alt="" width="800" height="500"><h2>Git</h2><p>See every commit on a live graph as you make it.</p><small>16 lessons</small></a></li>
+<li><a href="prodwok-docker-lab/index.html"><img src="assets/docker.webp" alt="" width="800" height="500"><h2>Docker</h2><p>Start containers, build images and join networks.</p><small>14 lessons</small></a></li>
+<li><a href="prodwok-networking-lab/index.html"><img src="assets/networking.webp" alt="" width="800" height="500" loading="lazy"><h2>Networking</h2><p>Explore and repair a small office network.</p><small>13 lessons</small></a></li>
+<li><a href="prodwok-python-lab/index.html"><img src="assets/python.webp" alt="" width="800" height="500" loading="lazy"><h2>Python</h2><p>Write and run real Python on your own device.</p><small>16 lessons</small></a></li>
+<li><a href="prodwok-sql-lab/index.html"><img src="assets/sql.webp" alt="" width="800" height="500" loading="lazy"><h2>SQL</h2><p>Query a real database and change it freely.</p><small>16 lessons</small></a></li>
+<li><a href="prodwok-regex-lab/index.html"><img src="assets/regex.webp" alt="" width="800" height="500" loading="lazy"><h2>Regex</h2><p>Watch patterns match, explained in plain words.</p><small>13 lessons</small></a></li>
+<li><a href="prodwok-spreadsheets-lab/index.html"><img src="assets/spreadsheets.webp" alt="" width="800" height="500" loading="lazy"><h2>Spreadsheets</h2><p>Learn the formulas used in Excel and Google Sheets.</p><small>14 lessons</small></a></li>
+<li><a href="prodwok-web-lab/index.html"><img src="assets/web.webp" alt="" width="800" height="500" loading="lazy"><h2>HTML, CSS and JavaScript</h2><p>Write code and see the page change as you type.</p><small>14 lessons</small></a></li>
+</ul>
+</main>
+<footer>Made by <a href="https://www.prodwok.com/">prodwok</a>. Your progress stays in this browser.</footer>
+</body>
+</html>

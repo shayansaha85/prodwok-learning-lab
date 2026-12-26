@@ -1,0 +1,15 @@
+.term{height:clamp(320px,46vh,440px)}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tree{display:flex;max-height:330px;overflow:auto}.tree svg{flex:none}.tree ol{list-style:none;margin:0;padding:0}.tree li{height:30px;line-height:32px;white-space:nowrap;padding-right:12px}.tree span{color:var(--soft);margin-left:6px}.tree b{color:var(--ink);font-weight:600}.tree code{color:var(--soft)}
+/* Theme: a commit graph. Lessons and steps are commits on coloured branches */
+:root{--bg:light-dark(#fafafa,#15171a);--ink:light-dark(#1d1f23,#eceef0);--soft:light-dark(#5f646c,#a2a8b0);--rule:light-dark(#dfe1e4,#2e3238);--accent:light-dark(#c4361a,#ff7a5c);--add:light-dark(#1d7040,#6cc78e);--topic:light-dark(#2a62b8,#82b0f5);--screen:light-dark(#1b1d21,#0e1013);--lit:#ff7a5c}
+.head h1{font-weight:700}
+.route{--b:var(--accent)}.route:nth-child(3n+2){--b:var(--add)}.route:nth-child(3n){--b:var(--topic)}
+.route ol,.tasks{list-style:none;margin-left:7px;padding:0;border-left:2px solid var(--b,var(--accent))}
+.route li,.tasks li{position:relative;padding-left:20px}
+.route li::before,.tasks li::before{content:'';position:absolute;left:-8px;top:15px;width:14px;height:14px;border-radius:50%;border:2px solid var(--b,var(--accent));background:var(--bg)}
+.tasks li::before{top:6px}.route .ok::before,.tasks li.done::before{background:var(--b,var(--accent))}
+.route .cur::before,.tasks .now::before{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--b,var(--accent))}
+.tasks li.done{list-style:none}
+.areas>div:nth-child(1) code{color:var(--accent)}.areas>div:nth-child(2) code{color:var(--add)}
+.tree circle{stroke:var(--accent)}.tree circle[fill="var(--ink)"]{fill:var(--accent)}.tree b{color:var(--accent)}

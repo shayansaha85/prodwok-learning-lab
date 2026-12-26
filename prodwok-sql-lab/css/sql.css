@@ -1,0 +1,12 @@
+#tables summary{min-height:36px;display:flex;align-items:center;cursor:pointer;font-family:var(--mono)}@media(pointer:coarse){#tables summary{min-height:44px}}
+#tables{columns:2;column-gap:32px}#tables h3{column-span:all}#tables details{break-inside:avoid}.cols{padding:0 0 4px 12px}@media(max-width:480px){#tables{columns:1}}
+/* Theme: a schema diagram. Lesson groups are tables with a title bar, numbered rows and a gold key */
+:root{--bg:light-dark(#f7f6fb,#12101d);--ink:light-dark(#201b3a,#e9e6f7);--soft:light-dark(#5d5878,#a8a2c4);--rule:light-dark(#d3cfe4,#352f50);--accent:light-dark(#4b35b5,#a99bff);--key:light-dark(#805900,#f0c050);--screen:light-dark(#1c1735,#0a0812);--line:#3d3563;--lit:#f0c050;--r:6px}
+.head h1::after,.find h1::after{content:';';content:';'/'';color:var(--accent)}
+#map{gap:24px;align-items:start}.route{border:1.5px solid var(--accent);border-radius:var(--r);overflow:hidden}
+.route h3{background:var(--accent);color:var(--bg);font:600 15px var(--mono);padding:9px 12px}.route small{color:inherit}
+.route ol{margin:0;counter-reset:row}.route li{counter-increment:row}.route li+li{border-top:1px solid var(--rule)}
+.route a{padding-right:10px}.route a::before{content:counter(row);content:counter(row)/'';flex:none;align-self:stretch;display:grid;place-items:center;width:36px;margin-right:12px;border-right:1px solid var(--rule);font:13px var(--mono)}
+.route .cur a{text-decoration:none;font-weight:600}.route .cur a::before{color:var(--bg);background:var(--key)}.route a:focus-visible{outline-offset:-3px}
+.tasks li::marker{color:var(--key);font:600 14px var(--mono)}.where{font-family:var(--mono)}
+.pane{border-color:var(--accent)}#tables h3{color:var(--accent)}#tables summary{color:var(--ink)}.grid th{color:#f0c050}.grid th,.grid td{border-color:var(--line)}

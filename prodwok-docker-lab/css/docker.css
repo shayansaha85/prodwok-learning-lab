@@ -1,0 +1,15 @@
+.term{height:clamp(320px,46vh,440px)}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tree{display:flex;max-height:330px;overflow:auto}.tree svg{flex:none}.tree ol{list-style:none;margin:0;padding:0}.tree li{height:30px;line-height:32px;white-space:nowrap;padding-right:12px}.tree span{color:var(--soft);margin-left:6px}.tree b{color:var(--ink);font-weight:600}.tree code{color:var(--soft)}
+.cts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px 20px;color:var(--soft)}.cts li{padding-left:16px;position:relative;overflow-wrap:anywhere}.cts li::before{content:'';position:absolute;left:0;top:7px;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--soft)}.cts .on::before{background:var(--ink);border-color:var(--ink)}.cts b{color:var(--ink);font-weight:600}
+.areas code{overflow-wrap:anywhere}
+/* Theme: a container yard. Lesson groups are painted, corrugated shipping containers */
+:root{--bg:light-dark(#edf3f8,#081826);--ink:light-dark(#0b2740,#e3eef8);--soft:light-dark(#47617a,#94afc7);--rule:light-dark(#c0d2e2,#1f3d58);--accent:light-dark(#0b5cb5,#5aaeff);--screen:light-dark(#0b2236,#04101b);--line:#234560;--lit:#5aaeff;--r:3px;--ridge:repeating-linear-gradient(90deg,transparent 0 14px,rgb(0 0 0/.14) 14px 18px)}
+.top::after{content:'';display:block;height:12px;background:var(--ridge),light-dark(#0b5cb5,#134f8c)}
+.head h1,.find h1{font-weight:800;font-size:28px;text-transform:uppercase;letter-spacing:.01em}
+#map{gap:10px}.route{--paint:#0b4f9e;padding:16px 18px;border-radius:var(--r);color:#fff;background:var(--ridge),var(--paint);box-shadow:inset 0 0 0 3px rgb(0 0 0/.22)}
+.route:nth-child(4n+2){--paint:#9a3a21}.route:nth-child(4n+3){--paint:#1c6546}.route:nth-child(4n){--paint:#765300}
+.route a,.route a:hover,.route .cur a,.route small{color:#fff}.route .cur a{font-weight:700}.route a:focus-visible{outline-color:#fff}
+.cts li{border:1px solid var(--rule);border-radius:var(--r);padding:8px 10px 8px 28px}.cts li::before{left:10px;top:15px}
+.cts .on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}.cts .on::before{background:var(--accent);border-color:var(--accent)}
+.tasks li::marker{font-weight:700;color:var(--accent)}

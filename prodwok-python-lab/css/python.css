@@ -1,0 +1,10 @@
+.box #code{min-height:250px;white-space:pre;overflow:auto}#ib{border-top:1px solid var(--line)}#ib summary{padding:0 16px;min-height:40px;display:flex;align-items:center;color:#a3a3a3;font-size:14px;cursor:pointer}@media(pointer:coarse){#ib summary{min-height:44px}}#ib textarea{min-height:64px;padding-top:0}
+/* Theme: Python's blue and yellow, the >>> prompt and indented blocks */
+:root{--bg:light-dark(#f7fafd,#0f1d29);--ink:light-dark(#14283a,#e8f0f7);--soft:light-dark(#4c6378,#9db4c8);--rule:light-dark(#cbdae7,#29435a);--accent:light-dark(#2b5f8c,#ffd43b);--screen:light-dark(#12283a,#081019);--line:#2a4a65;--lit:#ffd43b;--lit-ink:#14283a}
+.top{background:light-dark(#ffd43b,#1d4463)}.top nav a{color:light-dark(#2d4257,#cfdfec)}.top .brand a+a::before{background:currentColor;opacity:.35}
+.top nav>a[aria-current]{color:light-dark(#14283a,#ffd43b);font-weight:600}.top :focus-visible{outline-color:currentColor}
+.stage{padding-top:clamp(28px,4vw,48px)}
+.head h1::before,.find h1::before{content:'>>> ';content:'>>> '/'';font:500 .8em var(--mono);color:var(--accent)}
+.modes{gap:8px}.modes button{padding:0 14px;border-radius:var(--r)}.modes button[aria-pressed=true]{background:#ffd43b;color:#14283a;box-shadow:none}
+.tasks,.route ol{border-left:2px solid light-dark(#e0b100,#ffd43b)}.route ol{margin-left:4px;padding-left:18px}.tasks{margin-left:4px;padding-left:36px}
+.tasks li::marker{color:var(--accent);font-family:var(--mono)}
