@@ -1,4 +1,4 @@
-/* prodwok learning labs: shared frame. Each lab sets its own colours and look in its own css file */
+/* prodwok learning lab: shared frame. Each lab sets its own colours and look in its own css file */
 @font-face{font-family:Inter;src:url(../assets/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url(../assets/jetbrains-mono.woff2) format('woff2');font-weight:100 800;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e10);--ink:light-dark(#111,#ededed);--soft:light-dark(#666,#a0a0a0);--rule:light-dark(#e4e4e4,#2c2c2c);--accent:var(--ink);--screen:light-dark(#161616,#1e1e1e);--line:#333;--lit:#e8e8e8;--lit-ink:#161616;--r:8px;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}

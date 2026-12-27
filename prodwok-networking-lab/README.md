@@ -18,7 +18,7 @@ Open index.html in a browser, or upload the folder to any web host. There is no 
 
 ## Good to know
 
-- The logo links to `../index.html`, the prodwok learning labs page. Change that in js/lab.js if you host this lab alone.
+- The logo links to `../index.html`, the prodwok learning lab page. Change that in js/lab.js if you host this lab alone.
 - Page addresses use the part after #, such as #lessons, #reference, #lesson-ID and #ref-ID, so the lab works in any subfolder.
 - Progress is kept in the visitor's browser under names that start with `prodwok-networking`, so labs on one site do not clash.
 - No accounts, no tracking, and no data leaves the browser.
