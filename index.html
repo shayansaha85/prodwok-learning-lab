@@ -4,48 +4,160 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>prodwok learning lab</title>
-<meta name="description" content="Nine free labs for learning Linux, Git, Docker, networking, Python, SQL, regex, spreadsheets and web pages in your browser.">
-<link rel="icon" href="prodwok-git-lab/assets/logo-mark.webp" type="image/webp">
+<meta name="description" content="Eight free labs for learning Linux, Git, Docker, networking, Python, SQL, regex and web pages in your browser.">
+<link rel="icon" href="favicon.png" type="image/png">
 <style>
-/* Colours match the prodwok website */
+/* Page colours match the prodwok website. Each lab brings its own: --a accent, --tint panel, --screen editor, --lit highlight */
 @font-face{font-family:Inter;src:url(prodwok-git-lab/assets/inter.woff2) format('woff2');font-weight:100 900;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(hsl(0 0% 98.5%),hsl(220 10% 5.5%));--card:light-dark(#fff,hsl(220 9% 8.5%));--ink:light-dark(hsl(220 12% 9%),hsl(220 10% 95%));--soft:light-dark(hsl(220 8% 35%),hsl(220 8% 68%));--rule:light-dark(hsl(220 9% 89%),hsl(220 8% 17%))}
-*{box-sizing:border-box}
+@font-face{font-family:'JetBrains Mono';src:url(prodwok-git-lab/assets/jetbrains-mono.woff2) format('woff2');font-weight:100 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(hsl(0 0% 98.5%),hsl(220 10% 5.5%));--card:light-dark(#fff,hsl(220 9% 8.5%));--ink:light-dark(hsl(220 12% 9%),hsl(220 10% 95%));--soft:light-dark(hsl(220 8% 35%),hsl(220 8% 68%));--rule:light-dark(hsl(220 9% 89%),hsl(220 8% 17%));--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+.linux{--a:light-dark(#8f5600,#ffb52e);--tint:light-dark(#f3e3c3,#2a2010);--screen:#1a1712;--lit:#ffb52e}
+.git{--a:light-dark(#c4361a,#ff7a5c);--tint:light-dark(#fbdfd6,#331b15);--screen:#1b1d21;--lit:#ff7a5c}
+.docker{--a:light-dark(#0b5cb5,#5aaeff);--tint:light-dark(#d3e4f8,#11243a);--screen:#0b2236;--lit:#5aaeff}
+.networking{--a:light-dark(#00696f,#43d1ca);--tint:light-dark(#cdeae6,#0f2b2a);--screen:#0f2326;--lit:#43d1ca}
+.python{--a:light-dark(#2b5f8c,#ffd43b);--tint:light-dark(#ffe999,#352c0b);--screen:#12283a;--lit:#ffd43b}
+.web{--a:light-dark(#0000e0,#8ab4ff);--tint:light-dark(#dbe4fb,#1a223d);--screen:#1f2024;--lit:#8ab4ff}
+.sql{--a:light-dark(#4b35b5,#a99bff);--tint:light-dark(#e2dcf6,#241d3a);--screen:#1c1735;--lit:#f0c050}
+.regex{--a:light-dark(#b0126b,#ff8ac6);--tint:light-dark(#fad7ea,#341828);--screen:#231829;--lit:#ff8ac6}
+*{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
-header,main,footer{max-width:1160px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
-header{display:flex;align-items:center;justify-content:space-between;padding-block:16px}.beta{padding:3px 10px;border:1px solid var(--rule);border-radius:99px;background:var(--card);color:var(--soft);font-size:13px;font-weight:500;line-height:1.4}header a{display:inline-flex;align-items:center;gap:9px;min-height:44px}header img{display:block;width:auto}
+header,main,footer{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+header{display:flex;align-items:center;justify-content:space-between;padding-block:14px}.beta{padding:3px 10px;border:1px solid var(--rule);border-radius:99px;background:var(--card);color:var(--soft);font-size:13px;font-weight:500;line-height:1.4}header a{display:inline-flex;align-items:center;gap:9px;min-height:44px}header img{display:block;width:auto}
 @media(prefers-color-scheme:dark){header img{filter:invert(1)}}
-h1{margin:0;font-size:clamp(32px,5vw,48px);font-weight:600;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
-.lead{margin:14px 0 0;max-width:56ch;color:var(--soft);font-size:18px}
-main{padding-block:clamp(32px,6vw,72px)}
-ul{list-style:none;margin:clamp(32px,5vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
-li a{display:block;height:100%;padding-bottom:18px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s}
-li a:hover{border-color:var(--ink)}li a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-li img{display:block;width:100%;height:auto;border-bottom:1px solid var(--rule)}
-h2{margin:16px 18px 0;font-size:18px;font-weight:600;line-height:1.3}li p{margin:4px 18px 8px;color:var(--soft)}small{margin-inline:18px;font-size:14px;color:var(--soft)}
-footer{padding-block:20px 40px;color:var(--soft);font-size:14px}footer a{color:inherit;text-underline-offset:4px}
+main{padding-block:clamp(20px,3vw,32px) 40px}
+h1{margin:0;font-size:clamp(34px,4vw,46px);font-weight:600;line-height:1.08;letter-spacing:-.035em;text-wrap:balance}
+.lead{margin:12px 0 0;max-width:46ch;color:var(--soft);font-size:17px;text-wrap:pretty}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+search{display:block;position:relative;margin-top:24px}
+search label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+search svg{position:absolute;left:16px;top:15px;width:20px;color:var(--soft);pointer-events:none}
+input{width:100%;height:50px;padding:0 14px 0 48px;border:1px solid light-dark(hsl(220 6% 60%),hsl(220 6% 38%));border-radius:12px;background:var(--card);color:inherit;font:inherit;-webkit-appearance:none;appearance:none}
+input::placeholder{color:var(--soft);opacity:1}input:focus{outline:2px solid var(--ink);outline-offset:-1px}
+
+/* list */
+ul{list-style:none;margin:14px 0 0;padding:0}
+li a{display:grid;grid-template-columns:22px 1fr auto;align-items:baseline;gap:0 16px;padding:9px 14px;border-radius:12px;color:inherit;text-decoration:none}
+li svg{grid-row:1/3;align-self:center;width:22px;color:var(--a)}li div{display:contents}li p{grid-column:2/4;grid-row:2}li small{grid-column:3;grid-row:1}
+h2{margin:0;font-size:17px;font-weight:600;line-height:1.4;letter-spacing:-.01em}li p{margin:0;color:var(--soft);font-size:15px;line-height:1.4;text-wrap:balance}
+small{font-size:14px;color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}small.some{color:var(--a);font-weight:500}
+li a:hover{background:var(--tint)}
+#none{margin:0;color:var(--soft)}#none:not(:empty){padding:20px 14px}
+
+/* preview beside the list */
+#show{display:none}
+@media(min-width:1000px){
+main{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,12fr);gap:clamp(32px,4vw,56px)}
+li.on a{background:var(--tint)}li.on small,li a:hover small{color:var(--ink)}li.on p,li a:hover p{color:color-mix(in oklab,var(--ink) 80%,var(--tint))}
+#show{display:grid;position:sticky;top:20px;align-self:start;height:clamp(560px,calc(100vh - 124px),700px)}
+#show>a{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(24px,3vw,44px);border-radius:20px;background:var(--tint);color:var(--ink);text-decoration:none;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+#show>a.on{visibility:visible;opacity:1}
+#show>a:not(.on)>*{visibility:hidden}#show>a>*{transform:translateY(10px);transition:transform .45s cubic-bezier(.16,1,.3,1)}#show>a.on>*{transform:none}
+}
+@media(prefers-reduced-motion:reduce){#show *{transition:none!important}}
+.win{border-radius:12px;background:var(--screen);color:#ebe8e4;font:clamp(13px,1.02vw,15px)/1.7 var(--mono);font-variant-ligatures:none;padding:18px 20px;box-shadow:0 14px 30px -14px rgb(0 0 0/.4);overflow:hidden}
+.win pre,.pane pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.win b{color:var(--lit);font-weight:500}.win i{font-style:normal;color:#ffffffa6}
+.win hr{border:0;border-top:1px solid #ffffff26;margin:14px -20px}
+.pane{border-radius:12px;background:var(--card);padding:16px 20px;font-size:14px}
+.pane code{font:13px var(--mono)}
+.pane svg{width:100%;color:var(--a)}.pane text{fill:var(--ink);stroke:none;font:600 13px Inter,sans-serif;text-anchor:middle}.pane text+text{fill:var(--soft);font:11px var(--mono)}.pane .me{fill:var(--a)}.pane .me+text,.pane .me+text+text{fill:light-dark(#fff,#0a1517)}
+table{border-collapse:collapse;width:100%;font:clamp(13px,1vw,14.5px)/1.5 var(--mono)}td,th{padding:7px 0;text-align:left;font-weight:400;border-top:1px solid var(--rule)}th{border:0;color:var(--soft)}td+td,th+th{text-align:right}
+.log{display:grid;grid-template-columns:32px 1fr;align-items:center}.log svg{width:32px;height:108px;color:var(--a);stroke-width:2}.log div{line-height:36px;font-size:15px;white-space:nowrap}.log code{margin-right:10px;color:var(--soft)}.log strong{margin-left:8px;color:var(--a);font-weight:600}
+mark{background:var(--lit);color:#231829;border-radius:3px;padding:1px 2px}
+.serif{font:16px/1.5 Georgia,serif}.serif h3{margin:0 0 4px;font-size:26px;line-height:1.2}.serif p{margin:0}
+#show .covers{margin:12px 0 0;max-width:none;font-size:15px;line-height:1.5;color:color-mix(in oklab,var(--ink) 82%,var(--tint))}.covers strong{color:var(--ink);font-weight:600}
+
+footer{padding-block:20px 32px;color:var(--soft);font-size:14px}footer a{color:inherit;text-underline-offset:4px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </style>
 </head>
 <body>
 <header><a href="index.html" aria-label="prodwok learning lab"><img src="prodwok-git-lab/assets/logo-mark.webp" alt="" style="height:24px"><img src="prodwok-git-lab/assets/wordmark.webp?v=3" alt="" style="height:18px"></a><span class="beta">Beta</span></header>
 <main>
+<div>
 <h1>prodwok learning lab</h1>
 <p class="lead">Learn by doing, right in your browser. Every lab is free, with nothing to install and no account.</p>
+<search><label for="q">Search labs</label><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg><input id="q" type="search" placeholder="Try “python” or “database”" autocomplete="off" spellcheck="false"></search>
 <ul>
-<li><a href="prodwok-linux-lab/index.html" target="_blank"><img src="assets/linux.webp" alt="" width="800" height="500"><h2>Linux</h2><p>Practise real shell commands in a safe terminal.</p><small>24 lessons</small></a></li>
-<li><a href="prodwok-git-lab/index.html" target="_blank"><img src="assets/git.webp" alt="" width="800" height="500"><h2>Git</h2><p>See every commit on a live graph as you make it.</p><small>16 lessons</small></a></li>
-<li><a href="prodwok-docker-lab/index.html" target="_blank"><img src="assets/docker.webp" alt="" width="800" height="500"><h2>Docker</h2><p>Start containers, build images and join networks.</p><small>14 lessons</small></a></li>
-<li><a href="prodwok-networking-lab/index.html" target="_blank"><img src="assets/networking.webp" alt="" width="800" height="500" loading="lazy"><h2>Networking</h2><p>Explore and repair a small office network.</p><small>13 lessons</small></a></li>
-<li><a href="prodwok-python-lab/index.html" target="_blank"><img src="assets/python.webp" alt="" width="800" height="500" loading="lazy"><h2>Python</h2><p>Write and run real Python on your own device.</p><small>16 lessons</small></a></li>
-<li><a href="prodwok-sql-lab/index.html" target="_blank"><img src="assets/sql.webp" alt="" width="800" height="500" loading="lazy"><h2>SQL</h2><p>Query a real database and change it freely.</p><small>16 lessons</small></a></li>
-<li><a href="prodwok-regex-lab/index.html" target="_blank"><img src="assets/regex.webp" alt="" width="800" height="500" loading="lazy"><h2>Regex</h2><p>Watch patterns match, explained in plain words.</p><small>13 lessons</small></a></li>
-<li><a href="prodwok-spreadsheets-lab/index.html" target="_blank"><img src="assets/spreadsheets.webp" alt="" width="800" height="500" loading="lazy"><h2>Spreadsheets</h2><p>Learn the formulas used in Excel and Google Sheets.</p><small>14 lessons</small></a></li>
-<li><a href="prodwok-web-lab/index.html" target="_blank"><img src="assets/web.webp" alt="" width="800" height="500" loading="lazy"><h2>HTML, CSS and JavaScript</h2><p>Write code and see the page change as you type.</p><small>14 lessons</small></a></li>
+<li class="linux on" data-key="linuxlab" data-words="bash shell command line"><a href="prodwok-linux-lab/index.html" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg><div><h2>Linux</h2><p>Practise real shell commands in a safe terminal.</p></div><small>24 lessons</small></a></li>
+<li class="git" data-key="prodwok-git" data-words="version control branch merge"><a href="prodwok-git-lab/index.html" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg><div><h2>Git</h2><p>See every commit on a live graph as you make it.</p></div><small>48 lessons</small></a></li>
+<li class="docker" data-key="prodwok-docker" data-words="container image"><a href="prodwok-docker-lab/index.html" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7.7c0-.6-.4-1.2-.8-1.5l-6.3-3.9a1.72 1.72 0 0 0-1.7 0l-10.3 6c-.5.2-.9.8-.9 1.4v6.6c0 .5.4 1.2.8 1.5l6.3 3.9a1.72 1.72 0 0 0 1.7 0l10.3-6c.5-.3.9-1 .9-1.5Z"/><path d="M10 21.9V14L2.1 9.1"/><path d="m10 14 11.9-6.9"/><path d="M14 19.8v-8.1"/><path d="M18 17.5V9.4"/></svg><div><h2>Docker</h2><p>Start containers, build images and join networks.</p></div><small>40 lessons</small></a></li>
+<li class="networking" data-key="prodwok-networking" data-words="ip dns ping subnet router"><a href="prodwok-networking-lab/index.html" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg><div><h2>Networking</h2><p>Explore and repair a small office network.</p></div><small>13 lessons</small></a></li>
+<li class="python" data-key="prodwok-python" data-words="programming coding script"><a href="prodwok-python-lab/index.html" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/></svg><div><h2>Python</h2><p>Write and run real Python on your own device.</p></div><small>67 lessons</small></a></li>
+<li class="web" data-key="prodwok-web" data-words="js website programming coding"><a href="prodwok-web-lab/index.html" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg><div><h2>HTML, CSS and JavaScript</h2><p>Write code and see the page change as you type.</p></div><small>14 lessons</small></a></li>
+<li class="sql" data-key="prodwok-sql" data-words="query table join"><a href="prodwok-sql-lab/index.html" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg><div><h2>SQL</h2><p>Query a real database and change it freely.</p></div><small>16 lessons</small></a></li>
+<li class="regex" data-key="prodwok-regex" data-words="regular expression text search"><a href="prodwok-regex-lab/index.html" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3v10"/><path d="m12.67 5.5 8.66 5"/><path d="m12.67 10.5 8.66-5"/><path d="M9 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2z"/></svg><div><h2>Regex</h2><p>Watch patterns match, explained in plain words.</p></div><small>13 lessons</small></a></li>
 </ul>
+<p id="none" role="status"></p>
+</div>
+<!-- Preview of the lab being pointed at. Same links as the list, so it is hidden from screen readers -->
+<div id="show" aria-hidden="true">
+<a class="linux on" href="prodwok-linux-lab/index.html" target="_blank" tabindex="-1"><div class="win"><pre><b>$</b> sort -t, -k4 -nr data/employees.csv | head -3
+<i>Chen,Engineering,Singapore,91000
+Asha,Engineering,Pune,85000
+Farah,Engineering,Dubai,78000</i>
+<b>$</b> grep -c ERROR /var/log/syslog
+<i>2</i></pre></div><p class="covers"><strong>Covers</strong> first steps, files, text and pipes, permissions, running a system and scripting.</p></a>
+<a class="git" href="prodwok-git-lab/index.html" target="_blank" tabindex="-1"><div class="win"><pre><b>$</b> git log --oneline --graph --all</pre></div><div class="pane log"><svg viewBox="0 0 32 108"><path d="M8 90V18"/><circle cx="8" cy="90" r="5" fill="var(--card)"/><circle cx="8" cy="54" r="5" fill="currentColor"/><circle cx="8" cy="18" r="5" fill="var(--card)"/></svg><div><div><code>f083f43</code>Add garlic to the soup</div><div><code>6b47c31</code>Add bread recipe<strong>main</strong></div><div><code>698506a</code>Add README and tomato soup</div></div></div><p class="covers"><strong>Covers</strong> commits, history, undoing, branches, working together, releases and how Git works inside.</p></a>
+<a class="docker" href="prodwok-docker-lab/index.html" target="_blank" tabindex="-1"><div class="win"><pre><b>$</b> docker run -d --name web -p 8080:80 nginx
+<i>latest: Pulling from library/nginx
+Status: Downloaded newer image for nginx:latest</i>
+<b>$</b> curl localhost:8080
+<i>&lt;h1&gt;Welcome to nginx!&lt;/h1&gt;
+&lt;p&gt;The nginx web server is running.&lt;/p&gt;</i></pre></div><div class="pane"><table><tr><th>Container</th><th>Image</th><th>Ports</th></tr><tr><td>web</td><td>nginx</td><td>8080 to 80</td></tr></table></div><p class="covers"><strong>Covers</strong> containers, building images, data and networks, whole apps and running them for real.</p></a>
+<a class="networking" href="prodwok-networking-lab/index.html" target="_blank" tabindex="-1"><div class="pane"><svg viewBox="0 0 400 156"><path d="M200 48v32M60 104V80h280v24M200 80v24M256 26h32"/><rect x="144" y="4" width="112" height="44" rx="6"/><text x="200" y="23">router</text><text x="200" y="38">192.168.1.1</text><rect x="288" y="4" width="112" height="44" rx="6"/><text x="344" y="23">internet</text><text x="344" y="38">example.com</text><rect class="me" x="4" y="104" width="112" height="44" rx="6"/><text x="60" y="123">laptop</text><text x="60" y="138">192.168.1.10</text><rect x="144" y="104" width="112" height="44" rx="6"/><text x="200" y="123">printer</text><text x="200" y="138">192.168.1.20</text><rect x="284" y="104" width="112" height="44" rx="6"/><text x="340" y="123">server</text><text x="340" y="138">192.168.1.30</text></svg></div><div class="win"><pre><b>$</b> traceroute example.com
+<i> 1  router (192.168.1.1)  3.1 ms
+ 2  isp.example.net (203.0.113.1)  10.9 ms
+ 3  example.com (198.51.100.80)  14.9 ms</i></pre></div><p class="covers"><strong>Covers</strong> addresses, DNS, ports, firewalls and finding out why a network is down.</p></a>
+<a class="python" href="prodwok-python-lab/index.html" target="_blank" tabindex="-1"><div class="win"><pre>menu = {<b>"Coffee"</b>: 3, <b>"Tea"</b>: 2, <b>"Cake"</b>: 4}
+
+<b>for</b> item, price <b>in</b> menu.items():
+    <b>if</b> price &gt; 2:
+        print(f<b>"{item} costs {price}"</b>)
+
+print(<b>"Total:"</b>, sum(menu.values()))</pre><hr><pre><i>Coffee costs 3
+Cake costs 4
+Total: 9</i></pre></div><p class="covers"><strong>Covers</strong> first steps, loops, collections, functions, files, errors, classes and the standard library.</p></a>
+<a class="web" href="prodwok-web-lab/index.html" target="_blank" tabindex="-1"><div class="win"><pre>&lt;<b>h1</b>&gt;My cafe&lt;/<b>h1</b>&gt;
+&lt;<b>p</b>&gt;Fresh coffee, &lt;<b>strong</b>&gt;every day&lt;/<b>strong</b>&gt;.&lt;/<b>p</b>&gt;
+
+&lt;<b>style</b>&gt;
+  h1 { color: <b>darkgreen</b>; }
+&lt;/<b>style</b>&gt;</pre></div><div class="pane serif" style="background:#fff;color:#111"><h3 style="color:darkgreen">My cafe</h3><p>Fresh coffee, <strong>every day</strong>.</p></div><p class="covers"><strong>Covers</strong> headings, links, forms, flexbox, grids, functions and clicks, up to a to-do list.</p></a>
+<a class="sql" href="prodwok-sql-lab/index.html" target="_blank" tabindex="-1"><div class="win"><pre><b>SELECT</b> name, price
+<b>FROM</b> products
+<b>ORDER BY</b> price <b>DESC</b>
+<b>LIMIT</b> 4;</pre></div><div class="pane"><table><tr><th>name</th><th>price</th></tr><tr><td>Floor lamp</td><td>89</td></tr><tr><td>Backpack</td><td>55</td></tr><tr><td>Desk lamp</td><td>29</td></tr><tr><td>Water bottle</td><td>12</td></tr></table></div><p class="covers"><strong>Covers</strong> asking questions, adding things up, joining tables, changing data and going further.</p></a>
+<a class="regex" href="prodwok-regex-lab/index.html" target="_blank" tabindex="-1"><div class="win"><pre style="font-size:20px"><i>/</i><b>[Cc]at</b><i>/g</i></pre><hr><pre>The <mark>cat</mark> sat. A <mark>Cat</mark> naps.
+<mark>Cat</mark>s like to con<mark>cat</mark>enate? No.
+It cost 3.50, not 3x50.</pre></div><div class="pane"><table><tr><td style="border:0"><code>[Cc]</code></td><td style="border:0">a capital or small c</td></tr><tr><td><code>at</code></td><td>then the letters at</td></tr></table></div><p class="covers"><strong>Covers</strong> plain text, repeats, groups, find and replace, look around and cleaning real data.</p></a>
+</div>
 </main>
 <footer>Made by <a href="https://www.prodwok.com/">prodwok</a>. Your progress stays in this browser.</footer>
-<!-- Loads a lab in the background when its card is pointed at or touched, so the click is instant -->
-<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"li a"},"eagerness":"moderate"}]}</script>
+<script>
+const q=document.getElementById('q'),none=document.getElementById('none'),labs=[...document.querySelectorAll('li')],views=[...document.querySelectorAll('#show>a')];
+// Shows the preview that belongs to a lab
+function pick(li){labs.forEach((x,i)=>{x.classList.toggle('on',x===li);views[i].classList.toggle('on',x===li)})}
+for(const li of labs)for(const e of ['pointerenter','focusin'])li.addEventListener(e,()=>pick(li));
+// Shows the labs that contain every word typed
+function find(){
+  const words=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  for(const li of labs){const text=li.textContent.toLowerCase()+' '+li.dataset.words;li.hidden=!words.every(w=>text.includes(w))}
+  const left=labs.filter(li=>!li.hidden);
+  if(left.length&&!left.some(li=>li.classList.contains('on')))pick(left[0]);
+  none.textContent=left.length?'':`No lab matches “${q.value.trim()}”. Try a shorter word.`;
+}
+q.addEventListener('input',find);find();
+// Each lab saves its finished lessons in this browser. Labs open in their own tab, so count again on return
+function progress(){
+  for(const li of labs){
+    let n=0;try{n=Object.keys(JSON.parse(localStorage.getItem(li.dataset.key)).done).length}catch{}
+    const s=li.querySelector('small'),all=s.dataset.all??=parseInt(s.textContent);
+    s.textContent=n?`${Math.min(n,all)} of ${all} done`:`${all} lessons`;s.classList.toggle('some',n>0);
+  }
+}
+progress();document.addEventListener('visibilitychange',progress);
+</script>
+<!-- Loads a lab in the background when its row is pointed at or touched, so the click is instant -->
+<script type="speculationrules">{"prerender":[{"where":{"selector_matches":"main a"},"eagerness":"moderate"}]}</script>
 </body>
 </html>

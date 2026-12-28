@@ -1,0 +1,13 @@
+/* node tests/python-lab.mjs PART PARTS [lesson] : every lesson step in the lab's own Pyodide. Checks that a hint passes, and that the start code and the previous hint don't. */
+import { createRequire } from 'module'; import { pathToFileURL } from 'url'; const require = createRequire(import.meta.url), J = require('path').join(import.meta.dirname, '../prodwok-python-lab/js/').replace(/\\/g, '/');
+const { loadPyodide } = await import(pathToFileURL(J + 'pyodide/pyodide.mjs').href); const { PY_LINES } = require(J + 'lessons.js'), { PY_HARNESS } = require(J + 'app.js'), { PY_REF } = require(J + 'reference.js');
+const fs = require('fs'), vm = require('vm'), c = {}; vm.createContext(c); vm.runInContext(fs.readFileSync(J + 'lab.js', 'utf8') + ';globalThis.p=parseRef', c); const REF = c.p(PY_REF);
+const [part, parts, only] = [+process.argv[2] || 0, +process.argv[3] || 1, process.argv[4]]; let bad = 0, n = 0; const fail = (...a) => { bad++; console.log('FAIL', ...a); };
+const boot = async () => { const py = await loadPyodide({ indexURL: J + 'pyodide/' }); py.runPython(PY_HARNESS); return py.globals.get('_lab_run'); }; const run = await boot();
+const go = (src, test) => { const [code, inp] = src.split('\n#input\n'); let out = ''; const ok = run(code, inp === undefined ? [] : inp.split('\n'), test || '', (k, s) => { out += s; }); return { ok, out }; };
+const all = PY_LINES.flatMap(g => g.lessons), ids = new Set(); for (const L of all) { if (ids.has(L.id)) fail('dup', L.id); ids.add(L.id); for (const r of L.refs) if (!REF.items[r]) fail(L.id, 'missing ref', r); }
+const mine = all.filter((L, i) => only ? L.id === only : i % parts === part);
+for (const L of mine) { const withIn = s => L.input && !s.includes('#input') ? s + '\n#input\n' + L.input : s; let prev = withIn(L.code || '');
+  L.tasks.forEach((t, i) => { n++; if (go(prev, t.test).ok) fail(L.id, i + 1, 'passes before the hint:', t.do); const r = go(t.hint, t.test); if (only) console.log('--', t.do, '\n' + r.out); if (!r.ok) fail(L.id, i + 1, t.do, '\n', r.out.slice(-700)); prev = t.hint; }); }
+let ex = 0; if (!only) { const items = Object.values(REF.items).filter((e, i) => i % parts === part && !/^(pip|debugging|urllib|threading|subprocess|running|uv)$/.test(e.id)); for (const e of items) for (const [s] of e.ex) { ex++; const r = go(s); if (/Traceback|Error/.test(r.out) && !process.argv.includes('-q')) console.log('ref', e.id, '|', s.slice(0, 90).replace(/\n/g, '⏎'), '|', r.out.trim().split('\n').pop().slice(0, 140)); } }
+console.log(`part ${part}: lessons ${mine.length} of ${all.length}, steps ${n}, reference examples ${ex}, failures ${bad}`); process.exit(+!!bad);

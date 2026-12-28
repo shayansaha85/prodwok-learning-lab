@@ -13,7 +13,7 @@ Open index.html in a browser, or upload the folder to any web host. There is no 
 | js/lessons.js | The lessons and how each step is checked |
 | js/reference.js | The reference pages, in a simple text format |
 | js/app.js | Page text, ideas, and the playground |
-| js/lab.js, css/lab.css | The shared prodwok frame. These two files are the same in all eight labs |
+| js/lab.js, css/lab.css | The shared prodwok frame. These two files are the same in all seven labs |
 | css/networking.css | Styles and theme for this lab only |
 
 ## Good to know

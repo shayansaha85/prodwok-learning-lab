@@ -1,7 +1,8 @@
 /* Python lab: real Python (Pyodide) running in a background worker, so a runaway program can be stopped */
 const PY_HARNESS = `
-import sys, traceback, linecache, builtins, time
+import sys, traceback, linecache, builtins, time, types
 class _Out:
+    encoding = 'utf-8'
     def __init__(self, emit, kind): self.emit, self.kind, self.buf, self.n, self.all, self.t = emit, kind, '', 0, '', 0
     def write(self, s):
         s = str(s); self.n += len(s); self.buf += s
@@ -12,6 +13,22 @@ class _Out:
     def flush(self):
         if self.buf: self.emit(self.kind, self.buf); self.buf = ''; self.t = time.time()
     def isatty(self): return False
+# asyncio.run needs a loop that can wait inside this worker, so give it one without sockets
+def _arun(main, *, debug=None, loop_factory=None):
+    import asyncio
+    from asyncio import base_events, events
+    class Wait:
+        def select(self, t):
+            if t: time.sleep(t)
+            return []
+    class Loop(base_events.BaseEventLoop):
+        _selector = Wait()
+        def _process_events(self, e): pass
+        def _write_to_self(self): pass
+    old, loop = events._get_running_loop(), Loop(); events._set_running_loop(None)
+    try: return loop.run_until_complete(main)
+    finally: loop.close(); events._set_running_loop(old)
+import asyncio; asyncio.run = _arun
 def _lab_run(src, lines, test, emit):
     out, err = _Out(emit, 'out'), _Out(emit, 'err'); keep = sys.stdout, sys.stderr; sys.stdout, sys.stderr = out, err
     lines = list(lines); ok = False; failed = False
@@ -20,7 +37,7 @@ def _lab_run(src, lines, test, emit):
         if not lines: raise EOFError('input() found nothing to read. Type the answers in the Input box, one on each line.')
         s = lines.pop(0); out.write(s + '\\n'); return s
     real = builtins.input; builtins.input = ask
-    ns = {'__name__': '__main__', '__builtins__': builtins}; linecache.cache['main.py'] = (len(src), None, src.splitlines(True), 'main.py')
+    mod = types.ModuleType('__main__'); mod.__builtins__ = builtins; ns = mod.__dict__; was = sys.modules['__main__']; sys.modules['__main__'] = mod; linecache.cache['main.py'] = (len(src), None, src.splitlines(True), 'main.py')
     try: exec(compile(src, 'main.py', 'exec'), ns)
     except SystemExit: pass
     except BaseException as e:
@@ -32,7 +49,7 @@ def _lab_run(src, lines, test, emit):
         sys.stdout = sys.stderr = _Out(lambda *a: None, 'x'); env = dict(ns); env['_out'] = out.all; env['_src'] = src
         try: ok = bool(eval(test, env))
         except BaseException: ok = False
-    builtins.input = real; sys.stdout, sys.stderr = keep
+    sys.modules['__main__'] = was; builtins.input = real; sys.stdout, sys.stderr = keep
     return ok
 `;
 if (typeof document !== 'undefined' && document.body) {
@@ -51,9 +68,9 @@ if (typeof document !== 'undefined' && document.body) {
   codeBox(g('code'), 4, run); g('run').onclick = run; g('stop').onclick = () => halt('\nStopped.\n'); g('reset').onclick = () => lab.reset(); for (const i of ['code', 'inp']) g(i).addEventListener('input', () => { D().code = g('code').value; D().inp = g('inp').value; });
   const clear = L => { data.lesson = { code: L.code || '', inp: L.input || '' }; };
   const pg = { el, saved: !!data.lesson, focus: () => g('code').focus({ preventScroll: true }), mount(a) { lab = a; say('Loading Python. The first time takes a few seconds.'); boot(); }, begin: clear, fresh() { data.free = { ...START }; }, open(m, L) { mode = m; if (m === 'lesson' && !data.lesson) clear(L); g('tt').textContent = m === 'lesson' ? 'Lesson' : 'Free practice'; g('code').value = D().code; g('inp').value = D().inp; g('ib').open = !!D().inp; if (ready && !busy) say('Python is ready. Press Run.'); }, run(s) { const [c, i] = s.split('\n#input\n'); g('code').value = c; g('inp').value = i || ''; if (i) g('ib').open = true; run(); } };
-  startLab({ key: 'prodwok-python', canRun: L => L.id !== 'pip', name: 'Python lab', heading: 'Learn Python in your browser', intro: 'Free, nothing to install. This is real Python, running on your own device.', refWord: 'Reference', refTitle: 'Python reference', search: 'Search, such as list or file', lines: PY_LINES, ref: REF, pg, oneAtATime: true, fmtHint: s => s.replace('\n#input\n', '\n\nIn the Input box:\n'), fmtEx: s => s.replace('\n#input\n', '\n\nInput box: '), freeText: 'Write any program you like. Most of the standard library is here. A few ideas:',
+  startLab({ key: 'prodwok-python', canRun: L => !/^(pip|debugging|urllib|threading|subprocess|running|uv)$/.test(L.id), name: 'Python lab', heading: 'Learn Python in your browser', intro: 'Free, nothing to install. This is real Python, running on your own device.', refWord: 'Reference', refTitle: 'Python reference', search: 'Search, such as list or file', lines: PY_LINES, ref: REF, pg, oneAtATime: true, fmtHint: s => s.replace('\n#input\n', '\n\nIn the Input box:\n'), fmtEx: s => s.replace('\n#input\n', '\n\nInput box: '), freeText: 'Write any program you like. Most of the standard library is here. A few ideas:',
     ideas: [['Times table', 'n = 7\nfor i in range(1, 11):\n    print(f"{n} x {i} = {n * i}")'], ['Most common words', 'from collections import Counter\ntext = "the cat and the dog and the bird"\nprint(Counter(text.split()).most_common(2))'], ['Make a strong password', 'import secrets, string\nletters = string.ascii_letters + string.digits\nprint("".join(secrets.choice(letters) for _ in range(14)))']],
-    extra: [['Install Python on your own computer', 'Get it from python.org. On Windows, tick "Add python.exe to PATH" during setup. Then save your code as hello.py and run <code>python hello.py</code> (or <code>python3 hello.py</code> on Mac and Linux).'], ['Keyboard shortcuts', '<kbd>Ctrl+Enter</kbd> runs the program and <kbd>Tab</kbd> indents. Press <kbd>Esc</kbd> then <kbd>Tab</kbd> to leave the editor.']],
+    extra: [['Official Python documentation', 'The lessons follow the <a href="https://docs.python.org/3.14/tutorial/index.html" target="_blank" rel="noopener">Python 3.14 tutorial</a>. To read more, see the <a href="https://docs.python.org/3.14/library/index.html" target="_blank" rel="noopener">standard library</a>, the <a href="https://docs.python.org/3.14/howto/index.html" target="_blank" rel="noopener">how-to guides</a> and <a href="https://docs.python.org/3.14/whatsnew/3.14.html" target="_blank" rel="noopener">what is new in 3.14</a>.'], ['Install Python on your own computer', 'Get it from python.org. On Windows, tick "Add python.exe to PATH" during setup. Then save your code as hello.py and run <code>python hello.py</code> (or <code>python3 hello.py</code> on Mac and Linux).'], ['Keyboard shortcuts', '<kbd>Ctrl+Enter</kbd> runs the program and <kbd>Tab</kbd> indents. Press <kbd>Esc</kbd> then <kbd>Tab</kbd> to leave the editor.']],
     limits: 'Programs can\'t reach the internet or your files, and stop after 15 seconds.' });
 }
 if (typeof module !== 'undefined') module.exports = { PY_HARNESS };
